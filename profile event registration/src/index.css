@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 180 100% 50%;
+  }
+
+  body {
+    @apply bg-deep-charcoal;
+    color: #E0E0E0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 123, 255, 0.5) rgba(23, 31, 31, 0.5);
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(23, 31, 31, 0.5);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(0, 123, 255, 0.5);
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 123, 255, 0.7);
+  }
+}
+
+@layer utilities {
+  .glow-border {
+    border: 1px solid rgba(0, 123, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.2);
+  }
+
+  .glow-border-gold {
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+  }
+
+  .glow-border-magenta {
+    border: 1px solid rgba(204, 0, 0, 0.3);
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.2);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #007BFF 0%, #CC0000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animated-bg {
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(0, 123, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(204, 0, 0, 0.08) 0%, transparent 50%);
+    background-size: 100% 100%;
+    animation: bgShift 10s ease infinite;
+  }
+
+  @keyframes bgShift {
+    0%, 100% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  .glass-card {
+    background: rgba(10, 15, 30, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 123, 255, 0.2);
+  }
+
+  .network-bg {
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0, 123, 255, 0.03) 0px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(90deg, rgba(0, 123, 255, 0.03) 0px, transparent 1px, transparent 40px);
+  }
+
+  .fingerprint-pattern {
+    background-image:
+      radial-gradient(ellipse at center, transparent 20%, rgba(0, 123, 255, 0.1) 21%, transparent 22%),
+      radial-gradient(ellipse at center, transparent 40%, rgba(0, 123, 255, 0.08) 41%, transparent 42%),
+      radial-gradient(ellipse at center, transparent 60%, rgba(0, 123, 255, 0.06) 61%, transparent 62%),
+      radial-gradient(ellipse at center, transparent 80%, rgba(0, 123, 255, 0.04) 81%, transparent 82%);
+    background-size: 100px 100px;
+    background-position: center;
+  }
+
+  .fingerprint-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fingerprint-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(ellipse at center, transparent 20%, rgba(0, 123, 255, 0.05) 21%, transparent 22%),
+      radial-gradient(ellipse at center, transparent 40%, rgba(0, 123, 255, 0.04) 41%, transparent 42%),
+      radial-gradient(ellipse at center, transparent 60%, rgba(0, 123, 255, 0.03) 61%, transparent 62%);
+    background-size: 80px 80px;
+    background-position: center;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
